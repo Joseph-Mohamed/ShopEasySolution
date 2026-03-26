@@ -137,7 +137,6 @@ namespace ShopEasy.Services
 
         public void GetPendingOrdersRaw()
         {
-            // تأكد إن اسم الجدول في الداتابيز هو Orders فعلاً
             var pending = _context.orders
                 .FromSqlRaw("SELECT * FROM Orders WHERE Status = 'Pending'")
                 .ToList();
